@@ -1,0 +1,1 @@
+Planned test coverage: GPA weighting, duplicate course prevention, course validation, credit totals, and CSV persistence. Automated tests will be added in a follow-up development stage.

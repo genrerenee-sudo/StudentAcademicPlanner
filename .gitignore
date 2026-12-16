@@ -1,0 +1,12 @@
+# Compiled programs and build output
+*.exe
+*.o
+/build/
+
+# Editor / operating-system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime student data (may contain personal information)
+data/student_courses.csv

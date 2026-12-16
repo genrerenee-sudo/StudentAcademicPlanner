@@ -1,0 +1,1 @@
+Runtime CSV data is created here when you save from the application. The actual student data file is ignored by Git to help prevent accidental publication of personal information.
