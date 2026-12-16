@@ -1,69 +1,95 @@
 # Student Academic Planner
 
-A command-line academic planning application written in C++17. It lets a student manage courses, calculate a weighted GPA, track completed and in-progress credits, and persist records between sessions.
+A C++17 application designed to help college students organize their academic progress, manage coursework, and monitor degree completion.
+
+## Overview
+
+Student Academic Planner is a command-line application that provides students with tools to manage their academic records. The application supports course management, weighted GPA calculations, credit tracking, and persistent data storage.
 
 ## Features
 
-- Add, view, edit, and delete courses (CRUD).
-- Validate course credits and letter grades.
-- Calculate a weighted GPA using completed, graded courses.
-- Exclude in-progress courses from GPA calculations.
-- Track completed and in-progress credits.
-- Estimate progress toward a sample 120-credit degree.
-- Save and load records using a CSV file.
-- Organize the application into separate classes and source/header files.
+- **Course Management:** Add, edit, view, and delete courses.
+- **GPA Calculation:** Calculate cumulative GPA using a weighted 4.0 grading scale.
+- **Credit Tracking:** Monitor completed and in-progress credit hours.
+- **Degree Progress:** Estimate progress toward a 120-credit degree.
+- **Data Persistence:** Save and retrieve course records using CSV files.
+- **Input Validation:** Validate course information, grades, and credit hours.
 
-## Tech stack
+## Technologies
 
 - C++17
-- Standard Template Library (`std::vector`, strings, streams)
-- CSV-based file persistence
-- CMake build configuration
+- Object-Oriented Programming
+- Standard Template Library (STL)
+- File I/O
+- CSV Data Storage
+- CMake
+- Git and GitHub
 
-## Build with g++ (Windows / MSYS2)
+## Project Structure
 
-Open a terminal in the project root:
+```text
+StudentAcademicPlanner/
+├── include/
+│   ├── AcademicPlanner.h
+│   ├── Course.h
+│   ├── Storage.h
+│   └── Student.h
+├── src/
+│   ├── AcademicPlanner.cpp
+│   ├── Course.cpp
+│   ├── Storage.cpp
+│   ├── Student.cpp
+│   └── main.cpp
+├── data/
+├── tests/
+├── CMakeLists.txt
+├── README.md
+└── .gitignore
+```
+
+## Installation and Execution
+
+### Requirements
+- C++17 compatible compiler
+- Git
+- VS Code (recommended)
+
+### Compile
 
 ```bash
 g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/main.cpp src/Course.cpp src/Student.cpp src/Storage.cpp src/AcademicPlanner.cpp -o student_planner.exe
 ```
 
-Run:
+### Run
 
 ```bash
 ./student_planner.exe
 ```
 
-The program creates/uses `data/student_courses.csv` relative to the project root. Run it from the project root so the data path resolves correctly.
+## GPA Calculation
 
-## Build with CMake
+The application uses a weighted GPA formula:
 
-```bash
-cmake -S . -B build
-cmake --build build
-```
+GPA = Total Quality Points / Total Graded Credit Hours
 
-Run the executable produced in the `build` directory (the exact path depends on your generator).
+| Grade | Grade Points |
+|---|---:|
+| A | 4.0 |
+| B | 3.0 |
+| C | 2.0 |
+| D | 1.0 |
+| F | 0.0 |
 
-## GPA calculation
+In-progress courses are excluded from GPA calculations.
 
-The application uses a standard 4.0 scale: A=4, B=3, C=2, D=1, F=0. GPA is weighted by course credits:
+## Future Improvements
 
-`GPA = sum(grade points × course credits) / sum(graded completed course credits)`
+- SQLite database integration
+- Automated unit testing
+- Course prerequisite validation
+- Semester scheduling and conflict detection
+- Graphical user interface
 
-Courses marked `IP` (in progress) are not included.
+## Author
 
-## Notes and limitations
-
-- The 120-credit degree target is a configurable example, not an official degree audit.
-- The CSV format is intentionally simple; commas in entered fields are replaced with spaces.
-- This is a learning/portfolio project, not an official university advising system.
-- Runtime student data is excluded from Git by `.gitignore` to avoid publishing personal information.
-
-## Planned improvements
-
-- SQLite database integration.
-- Unit tests and automated test execution.
-- Prerequisite rules and semester schedule conflict detection.
-- Search and sorting features.
-- Graphical interface or REST API.
+Developed as a software engineering portfolio project to demonstrate C++ programming, object-oriented design, data management, and application development.
